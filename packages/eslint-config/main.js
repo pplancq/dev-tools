@@ -2,6 +2,7 @@
 import eslintConfigPrettier from "eslint-config-prettier/flat";
 import { baseRules } from "./rules/base.js";
 import { importRules } from "./rules/import.js";
+import { packageJsonRules } from "./rules/package-json.js";
 import { playwrightRules } from "./rules/playwright.js";
 import { reactJsxA11yRules } from "./rules/react-jsx-a11y.js";
 import { reactRules, reactTestRules, reactTypeCheckedRules, reactTypescriptRules } from "./rules/react.js";
@@ -109,6 +110,8 @@ const resolveExtendConfig = (extendConfig) => {
  *     React rule namespaces are always the same and are not affected by this option.
  * @param {boolean} [options.enableVitest=false]
  * @param {boolean} [options.enablePlaywright=false]
+ * @param {boolean} [options.enablePackageJson=false]
+ *   - `false`: package.json linting is disabled; it will be enabled by default in v8.
  * @param {'off' | 'on' | 'disableStyleOnly'} [options.enablePrettier='off']
  *   - `'off'`: disables Prettier integration (default).
  *     Recommended when using Prettier separately; install `eslint-config-prettier` to disable conflicting ESLint formatting rules.
@@ -131,11 +134,18 @@ export const defineConfig = ({
   rulesNaming = "legacy",
   enableVitest = false,
   enablePlaywright = false,
+  enablePackageJson = false,
   enablePrettier = "off",
   extendConfig = [],
 } = {}) => {
   const ns = resolveNamespaces(rulesNaming);
   const legacyNaming = rulesNaming === "legacy";
+
+  if (!enablePackageJson) {
+    warn(
+      "[enablePackageJson: false] package.json linting will be enabled by default in v8. Set the option to true to opt in now.",
+    );
+  }
 
   if (enablePrettier === "on") {
     warn(
@@ -153,7 +163,7 @@ export const defineConfig = ({
 
   const prettierRules = resolvePrettierRules(enablePrettier);
 
-  return [
+  const codeConfig = [
     importRules(ns),
     baseRules(),
     enableReact && reactJsxA11yRules(ns),
@@ -177,6 +187,15 @@ export const defineConfig = ({
         ns.import,
       ),
     },
-    ...extendedConfig,
   ].filter(Boolean);
+
+  return [
+    ...codeConfig.map((config) =>
+      enablePackageJson && Object.keys(config).length > 0
+        ? { ...config, ignores: [...(config.ignores ?? []), "**/package.json"] }
+        : config,
+    ),
+    ...(enablePackageJson ? [packageJsonRules()] : []),
+    ...extendedConfig,
+  ];
 };

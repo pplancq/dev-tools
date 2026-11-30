@@ -6,6 +6,7 @@ import { promisify } from "node:util";
 import { describe, expect, it } from "vitest";
 /* eslint-disable import-x/extensions */
 import { reactRules } from "../rules/react.js";
+import { packageJsonRules } from "../rules/package-json.js";
 /* eslint-enable import-x/extensions */
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -53,6 +54,23 @@ describe("generate-docs", () => {
         expect(line).toMatch(new RegExp(String.raw`\|\s*${severity}\s*\|\s*[^|\s][^|]*\|`));
         expect(line).not.toMatch(new RegExp(String.raw`\|\s*${severity}\s*\|\s*-\s*\|`));
       });
+
+      const packageSection = generated
+        .split("<!-- START_PACKAGE_JSON_RULES -->")[1]
+        .split("<!-- END_PACKAGE_JSON_RULES -->")[0];
+      Object.entries(packageJsonRules().rules)
+        .filter(([, severity]) => severity === "error" || severity === "warn")
+        .forEach(([name, severity]) => {
+          const line = packageSection.split("\n").find((row) => row.includes(`[${name}]`));
+          expect(line).toContain(
+            `https://github.com/michaelfaith/eslint-plugin-package-json/blob/v0.91.2/docs/rules/${name.slice(13)}.md`,
+          );
+          expect(line).toContain("eslint-plugin-package-json");
+          expect(line).toMatch(new RegExp(String.raw`\|\s*${severity}\s*\|\s*[^|\s-]`));
+          expect(generated.split("<!-- START_BASE_RULES -->")[1].split("<!-- END_BASE_RULES -->")[0]).not.toContain(
+            `[${name}]`,
+          );
+        });
 
       await execFileAsync(process.execPath, [generator], { cwd: root });
       expect(await readFile(path.join(temporaryRoot, "docs/rules.md"), "utf8")).toBe(generated);

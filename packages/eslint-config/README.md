@@ -56,6 +56,7 @@ The following options can be passed to the `defineConfig` function. All options 
 | rulesNaming                             | 'legacy'                                   | Naming of `eslint-plugin-import-x` and `eslint-plugin-jsx-a11y-x` rules only. 'legacy' (default) keeps the historical names (`import/xxx`, `jsx-a11y/xxx`); 'modern' uses `import-x/xxx` and `jsx-a11y-x/xxx`. React rules always use their v7 namespaces and are not affected. See [Rules naming](#rules-naming) and the [v6 to v7 migration guide](./MIGRATION.md#v6-to-v7).                                                                                                                        |
 | enableVitest                            | false                                      | Enables rules for Vitest files                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | enablePlaywright                        | false                                      | Enables rules for Playwright E2E test files                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| enablePackageJson                       | false                                      | Opts in to package.json linting; planned to default to `true` in v8.                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | enablePrettier                          | 'off'                                      | 'off' disables Prettier integration (default). Recommended when using Prettier separately; install `eslint-config-prettier` to disable conflicting ESLint formatting rules<br/>'on' enables Prettier as an ESLint rule. **Deprecated**, will be removed in the next major release<br/>'disableStyleOnly' disables conflicting ESLint formatting rules without running Prettier as an ESLint rule. Recommended transition option to keep the same behavior as `'on'` while running Prettier separately |
 | extendConfig                            | []                                         | Extends the ESLint configuration. With `rulesNaming: 'legacy'`, the `import/*` settings it contains are copied to `import-x/*`                                                                                                                                                                                                                                                                                                                                                                        |
 
@@ -74,6 +75,24 @@ The default remains `'legacy'` in v7; the default is planned to switch to `'mode
 - The [rules documentation](./docs/rules.md) lists the active names. With `'legacy'`, replace `import-x/` by `import/` and `jsx-a11y-x/` by `jsx-a11y/`; React rule names are unchanged.
 - `eslint-plugin-import-x` only reads the `import-x/*` settings, whatever the rules namespace. In `legacy` mode, the `import/*` settings found in `extendConfig` (for example `import/resolver`) are copied automatically to `import-x/*` and a warning lists them.
 - See the [v6 to v7 migration guide](./MIGRATION.md#v6-to-v7) for React rule mapping and upgrade steps. The [Rules naming migration guide](./MIGRATION.md#rules-naming-rulesnaming) covers switching import and jsx-a11y rules to `'modern'`.
+
+### package.json linting
+
+Set `enablePackageJson: true` to lint root and workspace `package.json` files. In v7 it defaults to `false` and emits a warning; the planned v8 default is `true` with a temporary opt-out, followed by removal of the option in v9. The pinned `eslint-plugin-package-json` 0.91.2 and `jsonc-eslint-parser` 2.4.1 support this package's advertised Node.js and ESLint versions. Rules match that plugin version's recommended configuration, with no intentional deviations; they are declared explicitly and listed in the [rules documentation](./docs/rules.md).
+
+Include manifests in your lint command, for example `eslint .` or `eslint "src/**/*.{js,ts}" "package.json" "packages/*/package.json"`. To customize rules:
+
+```javascript
+export default defineConfig({
+  enablePackageJson: true,
+  extendConfig: [
+    {
+      files: ["**/package.json"],
+      rules: { "package-json/require-exports": "off" },
+    },
+  ],
+});
+```
 
 ### React effects rules
 
