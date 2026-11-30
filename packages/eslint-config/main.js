@@ -191,7 +191,9 @@ export const defineConfig = ({
 
   return [
     ...codeConfig.map((config) =>
-      enablePackageJson ? { ...config, ignores: [...(config.ignores ?? []), "**/package.json"] } : config,
+      enablePackageJson && Object.keys(config).length > 0
+        ? { ...config, ignores: [...(config.ignores ?? []), "**/package.json"] }
+        : config,
     ),
     ...(enablePackageJson ? [packageJsonRules()] : []),
     ...extendedConfig,

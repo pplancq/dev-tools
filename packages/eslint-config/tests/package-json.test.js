@@ -49,6 +49,37 @@ describe("package.json linting", () => {
     },
   );
 
+  it.each(["on", "disableStyleOnly"])(
+    "should lint manifests with Prettier mode %s when its optional plugin is missing",
+    async (enablePrettier) => {
+      vi.resetModules();
+      vi.doMock("../rules/prettier.js", () => {
+        throw new Error("Optional Prettier plugin is missing");
+      });
+
+      try {
+        // eslint-disable-next-line import-x/extensions
+        const { defineConfig: defineWithoutPrettier } = await import("../main.js");
+        const eslint = new ESLint({
+          overrideConfigFile: true,
+          overrideConfig: defineWithoutPrettier({ rulesNaming: "modern", enablePackageJson: true, enablePrettier }),
+        });
+
+        const results = await Promise.all(
+          ["package.json", "packages/example/package.json"].map((filePath) =>
+            eslint.lintText('{"name":"INVALID NAME","version":"1.0.0"}', { filePath }),
+          ),
+        );
+        results.forEach(([result]) => {
+          expect(result.messages.some((message) => message.ruleId === "package-json/valid-name")).toBeTruthy();
+        });
+      } finally {
+        vi.doUnmock("../rules/prettier.js");
+        vi.resetModules();
+      }
+    },
+  );
+
   it("should not apply package rules to JavaScript or other JSON files", async () => {
     const eslint = createEslint({ enablePackageJson: true });
     const config = await eslint.calculateConfigForFile("src/example.js");
