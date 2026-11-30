@@ -1,3 +1,21 @@
+## 7.1.0 (2026-11-30)
+
+### 🎉 Features
+
+- **eslint-config:** add opt-in package.json linting ([#2023](https://github.com/pplancq/dev-tools/pull/2023))
+- **eslint-config:** add opt-in React Hooks rules ([#2019](https://github.com/pplancq/dev-tools/pull/2019))
+- **eslint-config:** add opt-in React effect rules ([1517c364](https://github.com/pplancq/dev-tools/commit/1517c364))
+
+### 📦 Dependencies
+
+- **deps:** update dependency eslint-plugin-jest-dom to ^5.10.3 ([#2013](https://github.com/pplancq/dev-tools/pull/2013))
+- **deps:** update @eslint-react mono repo to ^5.30.6 ([#2018](https://github.com/pplancq/dev-tools/pull/2018))
+- **deps:** update dependency eslint-plugin-react-x to ^5.30.6 ([#2016](https://github.com/pplancq/dev-tools/pull/2016))
+
+### ❤️ Thank You
+
+- Paul PLANCQ
+
 # 7.0.0 (2026-11-16)
 
 ### 🎉 Features

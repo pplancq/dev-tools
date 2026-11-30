@@ -1,3 +1,19 @@
+## 2.11.0 (2026-11-30)
+
+### 🎉 Features
+
+- **react-template:** use modern ESLint rule naming ([5007da5a](https://github.com/pplancq/dev-tools/commit/5007da5a))
+
+### 📦 Dependencies
+
+- Updated @pplancq/prettier-config to 5.0.5
+- Updated @pplancq/eslint-config to 7.1.0
+- **deps:** update dependency msw to ^3.0.7 ([#2009](https://github.com/pplancq/dev-tools/pull/2009))
+
+### ❤️ Thank You
+
+- Paul PLANCQ
+
 ## 2.10.10 (2026-11-16)
 
 ### 🎉 Features
