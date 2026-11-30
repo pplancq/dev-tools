@@ -28,6 +28,7 @@ This script:
 The script uses HTML comment markers in `docs/rules.md` to determine where to insert the rule tables:
 
 - `<!-- START_BASE_RULES -->` / `<!-- END_BASE_RULES -->` - Base configuration rules
+- `<!-- START_PACKAGE_JSON_RULES -->` / `<!-- END_PACKAGE_JSON_RULES -->` - Optional package.json rules
 - `<!-- START_REACT_RULES -->` / `<!-- END_REACT_RULES -->` - React configuration rules
 - `<!-- START_ADDITIONAL_REACT_HOOKS_RULES -->` / `<!-- END_ADDITIONAL_REACT_HOOKS_RULES -->` - Optional React Hooks rules
 - `<!-- START_REACT_EFFECTS_RULES -->` / `<!-- END_REACT_EFFECTS_RULES -->` - Optional React effects rules

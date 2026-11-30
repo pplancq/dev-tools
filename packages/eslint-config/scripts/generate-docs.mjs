@@ -14,6 +14,7 @@ const __dirname = path.dirname(__filename);
 // Load all rule files
 const baseRules = await import("../rules/base.js").then((m) => m.default || m);
 const importRules = await import("../rules/import.js").then((m) => m.default || m);
+const packageJsonRules = await import("../rules/package-json.js").then((m) => m.default || m);
 const typescriptRules = await import("../rules/typescript.js").then((m) => m.default || m);
 const reactRules = await import("../rules/react.js").then((m) => m.default || m);
 const reactJsxA11yRules = await import("../rules/react-jsx-a11y.js").then((m) => m.default || m);
@@ -29,6 +30,8 @@ function getPluginName(ruleName) {
       return "@typescript-eslint/eslint-plugin";
     case ruleName.startsWith("import-x/"):
       return "eslint-plugin-import-x";
+    case ruleName.startsWith("package-json/"):
+      return "eslint-plugin-package-json";
     case ruleName.startsWith("react-x/"):
       return "eslint-plugin-react-x";
     case ruleName.startsWith("react-jsx/"):
@@ -69,6 +72,8 @@ function getRuleDocUrl(ruleName) {
       return `https://typescript-eslint.io/rules/${getRuleName("@typescript-eslint/")}`;
     case ruleName.startsWith("import-x/"):
       return `https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/${getRuleName("import-x/")}.md`;
+    case ruleName.startsWith("package-json/"):
+      return `https://github.com/michaelfaith/eslint-plugin-package-json/blob/v0.91.2/docs/rules/${getRuleName("package-json/")}.md`;
     case ruleName.startsWith("react-hooks/"):
       return `https://react.dev/reference/eslint-plugin-react-hooks/lints/${getRuleName("react-hooks/")}`;
     case ruleName.startsWith("reactYouMightNotNeedAnEffect/"):
@@ -215,6 +220,10 @@ async function generateDocumentation() {
     typescriptRules.typescriptRules(),
     path.join(rootDir, "rules", "typescript.js"),
   );
+  const packageJsonRulesProcessed = processRules(
+    packageJsonRules.packageJsonRules(),
+    path.join(rootDir, "rules", "package-json.js"),
+  );
 
   console.info("Processing React rules...");
   const reactRulesProcessed = processRules(reactRules.reactRules(), path.join(rootDir, "rules", "react.js"));
@@ -283,6 +292,12 @@ async function generateDocumentation() {
     "<!-- START_REACT_RULES -->",
     "<!-- END_REACT_RULES -->",
     generateMarkdownTable(allReactRules),
+  );
+  content = replaceBetweenMarkers(
+    content,
+    "<!-- START_PACKAGE_JSON_RULES -->",
+    "<!-- END_PACKAGE_JSON_RULES -->",
+    generateMarkdownTable(packageJsonRulesProcessed),
   );
   content = replaceBetweenMarkers(
     content,

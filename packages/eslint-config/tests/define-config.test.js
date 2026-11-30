@@ -168,6 +168,7 @@ describe("defineConfig", () => {
         enableReact: false,
         enableAdditionalReactHooksRules,
         enableReactYouMightNotNeedAnEffectRules: true,
+        enablePackageJson: true,
         rulesNaming: "modern",
       }),
     );
@@ -193,6 +194,7 @@ describe("defineConfig", () => {
       enableReact: true,
       enableAdditionalReactHooksRules: true,
       enableReactYouMightNotNeedAnEffectRules: true,
+      enablePackageJson: true,
       rulesNaming: "modern",
     });
 
@@ -228,6 +230,7 @@ describe("defineConfig", () => {
     const config = defineConfig({
       enableReact: true,
       enableReactYouMightNotNeedAnEffectRules: true,
+      enablePackageJson: true,
     });
     const configuredRules = Object.assign({}, ...config.map((block) => block.rules ?? {}));
 
@@ -239,14 +242,17 @@ describe("defineConfig", () => {
   });
 
   it("should only warn about the future default when React is enabled", () => {
-    defineConfig({ enableReact: true, rulesNaming: "modern" });
+    defineConfig({ enableReact: true, enablePackageJson: true, rulesNaming: "modern" });
 
-    expect(console.warn).toHaveBeenCalledWith(expect.stringContaining("enabled by default in v8"));
+    expect(console.warn).toHaveBeenCalledWith(
+      expect.stringContaining("[enableReactYouMightNotNeedAnEffectRules: false]"),
+    );
 
     vi.mocked(console.warn).mockClear();
     const disabledReactConfig = defineConfig({
       enableReact: false,
       enableReactYouMightNotNeedAnEffectRules: false,
+      enablePackageJson: true,
       rulesNaming: "modern",
     });
 
@@ -256,6 +262,7 @@ describe("defineConfig", () => {
     const optedInWithoutReact = defineConfig({
       enableReact: false,
       enableReactYouMightNotNeedAnEffectRules: true,
+      enablePackageJson: true,
       rulesNaming: "modern",
     });
     const configuredRules = [...disabledReactConfig, ...optedInWithoutReact].flatMap((block) =>
@@ -273,6 +280,7 @@ describe("defineConfig", () => {
       enableReact: true,
       enableAdditionalReactHooksRules: true,
       enableReactYouMightNotNeedAnEffectRules: true,
+      enablePackageJson: true,
       rulesNaming: "modern",
     });
 
