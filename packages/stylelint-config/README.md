@@ -4,7 +4,7 @@ This package provides pplancq stylelint as an extensible shared config.
 
 ## Usage
 
-We export three stylelint configurations for your usage.
+This package exports one extensible Stylelint configuration.
 
 ## Install
 
@@ -24,18 +24,38 @@ npx init-stylelint-config
 
 This is the default configuration. To use, add `"stylelint": { "extends": ["@pplancq/stylelint-config"] }` to your `package.json`.
 
-### Alternative configuration
+### Formatting with Prettier
 
-> ⚠️ **Deprecated:** `@pplancq/stylelint-config/prettier` is deprecated and will be removed in the next major release. Stylelint no longer handles formatting; use the default `@pplancq/stylelint-config` configuration and run Prettier separately for formatting.
+This package does not integrate Prettier into Stylelint. We recommend running
+Prettier separately, so it can format the entire project while Stylelint checks
+stylesheets locally. For example, from the root of a monorepo:
 
-if you use prettier to format your css files, this package provides an alternative configuration that takes prettier directly into account.
-To do this, install the following additional packages:
+```shell
+npx prettier . --write --ignore-unknown
+```
+
+Prettier rewrites supported files in place; use a `.prettierignore` file to
+exclude files that should not be formatted.
+
+Alternatively, you can integrate Prettier into your own Stylelint configuration.
+Install and maintain these dependencies yourself:
 
 ```shell
 npm install --save-dev prettier stylelint-prettier
 ```
 
-To use is alternative configuration, replace `"stylelint": { "extends": ["@pplancq/stylelint-config/prettier"] }` to your `package.json`.
+```js
+// stylelint.config.mjs
+export default {
+  extends: ["@pplancq/stylelint-config"],
+  plugins: ["stylelint-prettier"],
+  rules: {
+    "prettier/prettier": true,
+  },
+};
+```
+
+This integration is managed by your project and is not supported by this package.
 
 ## Configuration details
 
@@ -151,6 +171,10 @@ Variables, mixins, functions and placeholders in SCSS must now be camelCase.
 Version 7 requires Stylelint 18 and Node.js `^22.22.2 || ^24.15.0 || >=26.0.0`.
 Update Stylelint and Node.js before upgrading this configuration. Stylelint 17 users
 should continue using version 6.
+
+The deprecated `@pplancq/stylelint-config/prettier` entry point has been removed.
+Replace it with `@pplancq/stylelint-config` and run Prettier separately, or add
+the plugin to your own configuration as shown above.
 
 The updated standard SCSS configuration enables additional checks and Stylelint 18
 validates some CSS values more strictly. Run Stylelint after upgrading and review

@@ -20,7 +20,6 @@
     "bin",
     "rules",
     "index.js",
-    "prettier.js",
     "LICENSE",
     "README.md"
   ],
@@ -30,8 +29,7 @@
   "type": "module",
   "main": "index.js",
   "exports": {
-    ".": "./index.js",
-    "./prettier": "./prettier.js"
+    ".": "./index.js"
   },
   "bin": {
     "init-stylelint-config": "bin/init.mjs"
@@ -46,24 +44,13 @@
     "stylelint-order": "^9.0.0"
   },
   "peerDependencies": {
-    "prettier": "^3.1.1",
-    "stylelint": "^18.0.0",
-    "stylelint-prettier": "^5.0.0"
-  },
-  "peerDependenciesMeta": {
-    "prettier": {
-      "optional": true
-    },
-    "stylelint-prettier": {
-      "optional": true
-    }
+    "stylelint": "^18.0.0"
   },
   "devDependencies": {
     "eslint": "^9.39.5",
     "lint-staged": "^17.6.3",
     "prettier": "^3.10.1",
     "stylelint": "^18.2.0",
-    "stylelint-prettier": "^5.1.0",
     "vitest": "^5.1.2"
   },
   "engines": {
