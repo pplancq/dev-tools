@@ -1,3 +1,4 @@
+/* stylelint-disable selector-no-deprecated -- Preserve the reset for legacy HTML elements. */
 div,
 span,
 applet,
@@ -89,6 +90,7 @@ video {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+/* stylelint-enable selector-no-deprecated */
 
 /* HTML5 display-role reset for older browsers */
 article,

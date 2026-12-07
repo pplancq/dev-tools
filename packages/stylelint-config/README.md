@@ -146,6 +146,16 @@ Variables, mixins, functions and placeholders in SCSS must now be camelCase.
    - Standard files: rename classes to BEM.
    - CSS Module files: rename classes to camelCase.
 
+## Migration from v6 to v7
+
+Version 7 requires Stylelint 18 and Node.js `^22.22.2 || ^24.15.0 || >=26.0.0`.
+Update Stylelint and Node.js before upgrading this configuration. Stylelint 17 users
+should continue using version 6.
+
+The updated standard SCSS configuration enables additional checks and Stylelint 18
+validates some CSS values more strictly. Run Stylelint after upgrading and review
+any newly reported issues.
+
 ## ⚠️ Breaking Change: ESM Only from v5
 
 As of version 5.x, this package is ESM-only. CommonJS (`require`) is no longer supported.
@@ -168,4 +178,4 @@ export default {
 };
 ```
 
-If you are using a `.js` config file, ensure your environment supports ESM (e.g., Node.js >= 18, or set "type": "module" in your package.json).
+If you are using a `.js` config file, set `"type": "module"` in your package.json.

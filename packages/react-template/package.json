@@ -88,7 +88,7 @@
     "msw": "^3.0.8",
     "nodemon": "^3.1.14",
     "prettier": "^3.10.1",
-    "stylelint": "^17.16.0",
+    "stylelint": "^18.2.0",
     "tsc-files": "^1.1.4",
     "typescript": "^6.0.3",
     "vite-plugin-svgr": "^5.2.0",
@@ -97,7 +97,7 @@
     "vitest-sonar-reporter": "^3.0.0"
   },
   "engines": {
-    "node": ">=22.15.0"
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
   "browserslist": {
     "production": [
