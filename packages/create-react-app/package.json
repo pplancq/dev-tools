@@ -46,7 +46,7 @@
     "@types/node": "^24.19.4",
     "@vitest/coverage-v8": "^5.1.2",
     "commander": "^15.1.0",
-    "eslint": "^9.39.5",
+    "eslint": "^10.14.0",
     "lint-staged": "^17.6.3",
     "picocolors": "^1.1.1",
     "prettier": "^3.10.1",
