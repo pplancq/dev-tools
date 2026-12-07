@@ -231,6 +231,61 @@ describe("CustomChangelogRenderer", () => {
   });
 
   describe("formatBreakingChange", () => {
+    it("should remove Git metadata after a multiline breaking change explanation", () => {
+      const { renderer } = createTestableRenderer();
+      const change = baseChange({
+        isBreaking: true,
+        body: 'BREAKING CHANGE: require Stylelint 18\nand Node.js 22."\n\nM\tpackage-lock.json\nA\tnew-file.js\n"',
+      });
+
+      const result = renderer.testFormatBreakingChange(change);
+
+      expect(result).toStrictEqual("- add new feature\\\n  require Stylelint 18\n  and Node.js 22.");
+    });
+
+    it("should preserve a genuine closing quote before Git metadata", () => {
+      const { renderer } = createTestableRenderer();
+      const change = baseChange({
+        isBreaking: true,
+        body: 'BREAKING CHANGE: use "new value""\n\nR100\told-file.js\tnew-file.js\n',
+      });
+
+      const result = renderer.testFormatBreakingChange(change);
+
+      expect(result).toStrictEqual('- add new feature\\\n  use "new value"');
+    });
+
+    it("should preserve breaking explanations without Git metadata", () => {
+      const { renderer } = createTestableRenderer();
+      const change = baseChange({
+        isBreaking: true,
+        body: 'BREAKING CHANGE: use "new value"\n\nMight require migration.',
+      });
+
+      const result = renderer.testFormatBreakingChange(change);
+
+      expect(result).toStrictEqual('- add new feature\\\n  use "new value"\n  Might require migration.');
+    });
+
+    it("should render a breaking change without a body", () => {
+      const { renderer } = createTestableRenderer();
+      const change = baseChange({ isBreaking: true, body: undefined });
+
+      expect(renderer.testFormatBreakingChange(change)).toStrictEqual("- add new feature");
+    });
+
+    it("should not remove metadata-like text from version plans", () => {
+      const { renderer } = createTestableRenderer({ isVersionPlans: true });
+      const change = baseChange({
+        isBreaking: true,
+        body: 'BREAKING CHANGE: use "new value"\n\nM\tmigration instructions\n',
+      });
+
+      const result = renderer.testFormatBreakingChange(change);
+
+      expect(result).toContain("M\tmigration instructions");
+    });
+
     it("should strip issue references from dependency scoped breaking changes", () => {
       const { renderer, remoteReleaseClient } = createTestableRenderer({
         changelogRenderOptions: { authors: false, commitReferences: true, versionTitleDate: false },

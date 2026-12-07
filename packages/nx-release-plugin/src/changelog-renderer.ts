@@ -77,11 +77,13 @@ export default class CustomChangelogRenderer extends DefaultChangelogRenderer {
   }
 
   protected formatBreakingChange(change: ChangelogChange): string {
-    if (change.scope?.trim() === DEPENDENCY_SCOPE) {
-      return super.formatBreakingChange(this.withoutIssueReferences(change));
-    }
-
-    return super.formatBreakingChange(change);
+    // TODO: Check future Nx releases and remove this workaround when Git metadata no longer leaks into the commit body.
+    const body = this.isVersionPlans ? change.body : change.body?.replace(/"\n\n(?:[ACDMRTUXB]\d*\t[^\n]*\n)+"?$/, "");
+    const sanitizedChange = { ...change, body };
+    const formattedChange = super.formatBreakingChange(
+      change.scope?.trim() === DEPENDENCY_SCOPE ? this.withoutIssueReferences(sanitizedChange) : sanitizedChange,
+    );
+    return formattedChange.replace("\n", "\\\n");
   }
 
   private renderMergedDependenciesSection(): string[] {
