@@ -45,7 +45,7 @@
     "@rslib/core": "^1.0.7",
     "@types/node": "^24.19.4",
     "@vitest/coverage-v8": "^5.1.1",
-    "commander": "^15.0.0",
+    "commander": "^15.1.0",
     "eslint": "^9.39.5",
     "lint-staged": "^17.6.3",
     "picocolors": "^1.1.1",
