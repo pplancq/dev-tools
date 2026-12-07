@@ -66,7 +66,7 @@
     "eslint": "^9.39.5",
     "lint-staged": "^17.6.3",
     "nx": "^23.3.1",
-    "prettier": "^3.9.10",
+    "prettier": "^3.10.1",
     "tsc-files": "^1.1.4",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
