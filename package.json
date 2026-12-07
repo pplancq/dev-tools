@@ -41,11 +41,11 @@
     "packages/*"
   ],
   "devDependencies": {
-    "@nx/js": "^24.0.6",
+    "@nx/js": "^24.1.0",
     "concurrently": "^10.0.7",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.3",
-    "nx": "^24.0.6",
+    "nx": "^24.1.0",
     "prettier": "^3.10.1"
   },
   "lint-staged": {

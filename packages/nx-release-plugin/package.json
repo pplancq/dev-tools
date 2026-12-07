@@ -54,7 +54,7 @@
     "config"
   ],
   "dependencies": {
-    "@nx/devkit": "^24.0.6"
+    "@nx/devkit": "^24.1.0"
   },
   "peerDependencies": {
     "@nx/js": "^23.0.0 || ^24.1.0",
@@ -65,7 +65,7 @@
     "@types/node": "^24.19.4",
     "eslint": "^10.14.0",
     "lint-staged": "^17.6.3",
-    "nx": "^24.0.6",
+    "nx": "^24.1.0",
     "prettier": "^3.10.1",
     "tsc-files": "^1.1.4",
     "typescript": "^6.0.3",
