@@ -338,10 +338,6 @@ export const packageJsonRules = () => ({
     // https://github.com/michaelfaith/eslint-plugin-package-json/blob/v0.91.2/docs/rules/valid-name.md
     "package-json/valid-name": "error",
 
-    // Enforce that package.json has all properties required by the npm spec
-    // https://github.com/michaelfaith/eslint-plugin-package-json/blob/v0.91.2/docs/rules/valid-package-definition.md
-    "package-json/valid-package-definition": "off",
-
     // Enforce that if repository directory is specified, it matches the path to the package.json file
     // https://github.com/michaelfaith/eslint-plugin-package-json/blob/v0.91.2/docs/rules/valid-repository-directory.md
     "package-json/valid-repository-directory": "error",
