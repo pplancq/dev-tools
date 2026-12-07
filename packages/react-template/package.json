@@ -82,7 +82,7 @@
     "concurrently": "^10.0.7",
     "eslint": "^9.39.5",
     "husky": "^9.1.7",
-    "jsdom": "^31.0.0",
+    "jsdom": "^31.0.1",
     "lint-staged": "^17.6.3",
     "monocart-coverage-reports": "^3.3.1",
     "msw": "^3.0.8",
