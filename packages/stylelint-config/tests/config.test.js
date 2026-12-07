@@ -49,14 +49,14 @@ describe("Stylelint configuration", () => {
     expect(result.errored).toBe(false);
   });
 
-  it("should support the deprecated Prettier configuration", async () => {
+  it("should not report Prettier formatting issues in the default configuration", async () => {
     const result = await stylelint.lint({
       code: ".button{color:red}",
       codeFilename: "example.css",
-      configFile: fileURLToPath(new URL("../prettier.js", import.meta.url)),
+      configFile,
     });
 
-    expect(result.results[0].warnings.map(({ rule }) => rule)).toContain("prettier/prettier");
+    expect(result.results[0].warnings.map(({ rule }) => rule)).not.toContain("prettier/prettier");
     expect(result.results[0].invalidOptionWarnings).toEqual([]);
   });
 });
