@@ -73,7 +73,7 @@
     }
   },
   "devDependencies": {
-    "eslint": "^9.39.5",
+    "eslint": "^10.14.0",
     "eslint-plugin-prettier": "^5.5.7",
     "lint-staged": "^17.6.3",
     "prettier": "^3.10.1",

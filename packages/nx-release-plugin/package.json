@@ -63,7 +63,7 @@
   "devDependencies": {
     "@rslib/core": "^1.1.0",
     "@types/node": "^24.19.4",
-    "eslint": "^9.39.5",
+    "eslint": "^10.14.0",
     "lint-staged": "^17.6.3",
     "nx": "^24.0.6",
     "prettier": "^3.10.1",
