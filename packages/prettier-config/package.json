@@ -45,7 +45,7 @@
   "devDependencies": {
     "eslint": "^9.39.5",
     "lint-staged": "^17.6.3",
-    "prettier": "^3.9.10"
+    "prettier": "^3.10.1"
   },
   "engines": {
     "node": ">=20.9.0"
