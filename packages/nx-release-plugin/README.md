@@ -8,6 +8,18 @@ Nx plugin that scaffolds and maintains a shared [Nx release](https://nx.dev/feat
 npm install -D @pplancq/nx-release-plugin
 ```
 
+### Using `legacy-peer-deps`
+
+If you use `--legacy-peer-deps` or set `legacy-peer-deps=true`, npm does not install peer dependencies automatically. Make sure `@nx/js` is installed in your workspace at the same version as `nx`.
+
+For example, if your workspace uses Nx 24.1.0:
+
+```bash
+npm install -D @nx/js@24.1.0
+```
+
+When upgrading from an earlier version of this plugin, install `@nx/js` explicitly if your workspace previously relied on the plugin to provide it.
+
 ## Usage
 
 ### Setup on an existing repository
@@ -79,4 +91,4 @@ Commits with the `deps` scope are grouped under a dedicated **📦 Dependencies*
 ## Requirements
 
 - Node.js `>=22.12.0`
-- Nx `>=23.0.0`
+- Nx and `@nx/js` `^23.0.0 || ^24.1.0`. Install matching versions of both packages in your workspace.
