@@ -1,3 +1,34 @@
+## 2.12.0 (2026-12-07)
+
+### 🎉 Features
+
+- ⚠️  **stylelint-config:** support Stylelint 18 ([#2061](https://github.com/pplancq/dev-tools/pull/2061))
+- **react-template:** disable Stylelint build integration ([#2060](https://github.com/pplancq/dev-tools/pull/2060))
+
+### ⚠️  Breaking Changes
+
+- **stylelint-config:** support Stylelint 18  ([#2061](https://github.com/pplancq/dev-tools/pull/2061))\
+  require Stylelint 18 and Node.js ^22.22.2, ^24.15.0 or >=26.0.0.
+
+### 📦 Dependencies
+
+- Updated @pplancq/commitlint-config to 4.0.13
+- Updated @pplancq/stylelint-config to 7.0.0
+- Updated @pplancq/prettier-config to 5.0.6
+- Updated @pplancq/eslint-config to 7.1.1
+- **deps:** update dependency @hookform/resolvers to ^7.0.10 ([#2057](https://github.com/pplancq/dev-tools/pull/2057))
+- **deps:** update dependency @hookform/resolvers to v7 ([#2051](https://github.com/pplancq/dev-tools/pull/2051))
+- **deps:** update react-query mono repo to ^5.108.4 ([#2048](https://github.com/pplancq/dev-tools/pull/2048))
+- **deps:** update dependency react-hook-form to ^7.92.0 ([#2047](https://github.com/pplancq/dev-tools/pull/2047))
+- **deps:** update dependency react-router to ^8.5.3 ([#2036](https://github.com/pplancq/dev-tools/pull/2036))
+- **deps:** update dependency @vitejs/plugin-react to ^6.3.0 ([#2040](https://github.com/pplancq/dev-tools/pull/2040))
+- **deps:** update dependency inversify to ^8.3.0 ([#2045](https://github.com/pplancq/dev-tools/pull/2045))
+- **deps:** update dependency @types/react to ^19.3.3 ([#2025](https://github.com/pplancq/dev-tools/pull/2025))
+
+### ❤️ Thank You
+
+- Paul PLANCQ
+
 ## 2.11.0 (2026-11-30)
 
 ### 🎉 Features

@@ -1,3 +1,26 @@
+# 2.0.0 (2026-12-07)
+
+### 🎉 Features
+
+- ⚠️  **nx-release-plugin:** support Nx 24.1 ([#2059](https://github.com/pplancq/dev-tools/pull/2059))
+
+### 🐞 Bug Fixes
+
+- **nx-release-plugin:** clean up breaking change entries ([62132da6](https://github.com/pplancq/dev-tools/commit/62132da6))
+
+### ⚠️  Breaking Changes
+
+- **nx-release-plugin:** support Nx 24.1  ([#2059](https://github.com/pplancq/dev-tools/pull/2059))\
+  @nx/js is now a peer dependency. Projects using legacy-peer-deps must install @nx/js explicitly at the same version as nx.
+
+### 📦 Dependencies
+
+- **deps:** update nx tooling to ^24.1.0 ([#2038](https://github.com/pplancq/dev-tools/pull/2038))
+
+### ❤️ Thank You
+
+- Paul PLANCQ
+
 ## 1.0.10 (2026-11-09)
 
 ### 📦 Dependencies

@@ -1,3 +1,9 @@
+## 5.0.6 (2026-12-07)
+
+### 📦 Dependencies
+
+- **deps:** update dependency prettier-plugin-properties to ^0.4.0 ([#2046](https://github.com/pplancq/dev-tools/pull/2046))
+
 ## 5.0.5 (2026-11-30)
 
 ### 📦 Dependencies

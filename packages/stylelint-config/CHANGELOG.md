@@ -1,3 +1,25 @@
+# 7.0.0 (2026-12-07)
+
+### 🎉 Features
+
+- ⚠️  **stylelint-config:** remove Prettier integration ([#2064](https://github.com/pplancq/dev-tools/pull/2064))
+- ⚠️  **stylelint-config:** support Stylelint 18 ([#2061](https://github.com/pplancq/dev-tools/pull/2061))
+
+### ⚠️  Breaking Changes
+
+- **stylelint-config:** remove Prettier integration  ([#2064](https://github.com/pplancq/dev-tools/pull/2064))
+- **stylelint-config:** support Stylelint 18  ([#2061](https://github.com/pplancq/dev-tools/pull/2061))\
+  require Stylelint 18 and Node.js ^22.22.2, ^24.15.0 or >=26.0.0.
+
+### 📦 Dependencies
+
+- **deps:** update dependency eslint-config-prettier to ^10.1.9 ([#2032](https://github.com/pplancq/dev-tools/pull/2032))
+
+### ❤️ Thank You
+
+- Paul PLANCQ
+- pplancq @pplancq
+
 ## 6.1.8 (2026-11-16)
 
 ### 📦 Dependencies

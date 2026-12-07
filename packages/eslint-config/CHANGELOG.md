@@ -1,3 +1,21 @@
+## 7.1.1 (2026-12-07)
+
+### 📦 Dependencies
+
+- **deps:** update dependency jsonc-eslint-parser to v3.3.2 ([#2058](https://github.com/pplancq/dev-tools/pull/2058))
+- **deps:** update typescript-eslint mono repo to ^8.74.0 ([#2049](https://github.com/pplancq/dev-tools/pull/2049))
+- **deps:** update dependency eslint-config-prettier to ^10.1.9 ([#2032](https://github.com/pplancq/dev-tools/pull/2032))
+- **deps:** update dependency jsonc-eslint-parser to v3 ([#2053](https://github.com/pplancq/dev-tools/pull/2053))
+- **deps:** update dependency eslint-plugin-react-you-might-not-need-an-effect to ^1.3.4 ([#2033](https://github.com/pplancq/dev-tools/pull/2033))
+- **deps:** update dependency eslint-plugin-jest-dom to ^5.12.0 ([#2044](https://github.com/pplancq/dev-tools/pull/2044))
+- **deps:** update dependency eslint-plugin-testing-library to ^7.16.3 ([#2034](https://github.com/pplancq/dev-tools/pull/2034))
+- **deps:** update @eslint-react mono repo to ^5.30.7 ([#2031](https://github.com/pplancq/dev-tools/pull/2031))
+- **deps:** update dependency eslint-plugin-import-x to ^4.18.1 ([#2043](https://github.com/pplancq/dev-tools/pull/2043))
+
+### ❤️ Thank You
+
+- pplancq @pplancq
+
 ## 7.1.0 (2026-11-30)
 
 ### 🎉 Features
