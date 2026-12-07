@@ -78,7 +78,7 @@ The default remains `'legacy'` in v7; the default is planned to switch to `'mode
 
 ### package.json linting
 
-Set `enablePackageJson: true` to lint root and workspace `package.json` files. In v7 it defaults to `false` and emits a warning; the planned v8 default is `true` with a temporary opt-out, followed by removal of the option in v9. The pinned `eslint-plugin-package-json` 0.91.2 and `jsonc-eslint-parser` 2.4.1 support this package's advertised Node.js and ESLint versions. Rules match that plugin version's recommended configuration, with no intentional deviations; they are declared explicitly and listed in the [rules documentation](./docs/rules.md).
+Set `enablePackageJson: true` to lint root and workspace `package.json` files. In v7 it defaults to `false` and emits a warning; the planned v8 default is `true` with a temporary opt-out, followed by removal of the option in v9. The pinned `eslint-plugin-package-json` 0.91.2 and `jsonc-eslint-parser` 3.3.0 support this package's advertised Node.js and ESLint versions. Rules match that plugin version's recommended configuration, with no intentional deviations; they are declared explicitly and listed in the [rules documentation](./docs/rules.md).
 
 Include manifests in your lint command, for example `eslint .` or `eslint "src/**/*.{js,ts}" "package.json" "packages/*/package.json"`. To customize rules:
 
