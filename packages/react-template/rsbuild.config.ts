@@ -2,7 +2,7 @@ import { defineConfig, loadEnv } from "@rsbuild/core";
 import { pluginEslint } from "@rsbuild/plugin-eslint";
 import { pluginReact } from "@rsbuild/plugin-react";
 import { pluginSass } from "@rsbuild/plugin-sass";
-import { pluginStylelint } from "rsbuild-plugin-stylelint";
+// import { pluginStylelint } from "rsbuild-plugin-stylelint";
 import packageJson from "./package.json";
 
 const resolveModule = (module: string) => {
@@ -34,10 +34,11 @@ export default defineConfig(({ env }) => {
             configType: "flat",
           },
         }),
-      !isProduction &&
-        pluginStylelint({
-          enable: (process.env.DISABLE_STYLELINT_PLUGIN ?? "false") === "false" && resolveModule("stylelint"),
-        }),
+      // Re-enable when rsbuild-plugin-stylelint supports Stylelint 18.
+      // !isProduction &&
+      //   pluginStylelint({
+      //     enable: (process.env.DISABLE_STYLELINT_PLUGIN ?? "false") === "false" && resolveModule("stylelint"),
+      //   }),
     ].filter(Boolean),
     source: {
       entry: {
