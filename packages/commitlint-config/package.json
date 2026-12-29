@@ -34,10 +34,10 @@
     "config"
   ],
   "dependencies": {
-    "@commitlint/config-conventional": "^21.2.4"
+    "@commitlint/config-conventional": "^21.3.0"
   },
   "peerDependencies": {
-    "@commitlint/cli": "^21.0.0"
+    "@commitlint/cli": "^21.3.0"
   },
   "devDependencies": {
     "eslint": "^10.17.0",
