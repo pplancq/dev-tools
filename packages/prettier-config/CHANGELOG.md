@@ -1,3 +1,9 @@
+## 5.0.7 (2026-12-29)
+
+### 📦 Dependencies
+
+- **deps:** update dependency prettier-plugin-yaml to v1.4.3 ([#2097](https://github.com/pplancq/dev-tools/pull/2097))
+
 ## 5.0.6 (2026-12-07)
 
 ### 📦 Dependencies

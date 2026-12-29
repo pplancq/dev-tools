@@ -1,3 +1,23 @@
+## 7.1.2 (2026-12-29)
+
+### 📦 Dependencies
+
+- **deps:** update dependency @stylistic/eslint-plugin to v6 ([#2103](https://github.com/pplancq/dev-tools/pull/2103))
+- **deps:** update dependency eslint-plugin-jsx-a11y-x to ^0.2.1 ([#2081](https://github.com/pplancq/dev-tools/pull/2081))
+- **deps:** update dependency eslint-import-resolver-typescript to ^4.4.6 ([#2079](https://github.com/pplancq/dev-tools/pull/2079))
+- **deps:** update dependency eslint-plugin-jest-dom to ^5.12.5 ([#2080](https://github.com/pplancq/dev-tools/pull/2080))
+- **deps:** update @eslint-react mono repo to ^5.30.10 ([#2077](https://github.com/pplancq/dev-tools/pull/2077))
+- **deps:** update dependency eslint-plugin-playwright to ^2.12.3 ([#2082](https://github.com/pplancq/dev-tools/pull/2082))
+- **deps:** update dependency eslint-config-prettier to ^10.2.0 ([#2093](https://github.com/pplancq/dev-tools/pull/2093))
+- **deps:** update dependency eslint-plugin-import-x to ^4.20.3 ([#2094](https://github.com/pplancq/dev-tools/pull/2094))
+- **deps:** update dependency globals to ^17.15.0 ([#2096](https://github.com/pplancq/dev-tools/pull/2096))
+- **deps:** update dependency eslint-plugin-react-you-might-not-need-an-effect to ^1.4.0 ([#2095](https://github.com/pplancq/dev-tools/pull/2095))
+- **deps:** update typescript-eslint mono repo to ^8.76.0 ([#2099](https://github.com/pplancq/dev-tools/pull/2099))
+
+### ❤️ Thank You
+
+- Paul PLANCQ
+
 ## 7.1.1 (2026-12-07)
 
 ### 📦 Dependencies

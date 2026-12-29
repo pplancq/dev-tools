@@ -1,3 +1,13 @@
+## 2.0.1 (2026-12-29)
+
+### 📦 Dependencies
+
+- **deps:** update nx tooling to ^24.1.1 ([#2085](https://github.com/pplancq/dev-tools/pull/2085))
+
+### ❤️ Thank You
+
+- Paul PLANCQ
+
 # 2.0.0 (2026-12-07)
 
 ### 🎉 Features

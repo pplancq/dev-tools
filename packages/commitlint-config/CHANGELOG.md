@@ -1,3 +1,13 @@
+## 4.0.14 (2026-12-29)
+
+### 📦 Dependencies
+
+- **deps:** update dependency @commitlint/config-conventional to ^21.3.0 ([#2092](https://github.com/pplancq/dev-tools/pull/2092))
+
+### ❤️ Thank You
+
+- Paul PLANCQ
+
 
 
 ## 4.0.11 (2026-10-26)

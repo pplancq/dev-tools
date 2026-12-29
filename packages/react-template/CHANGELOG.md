@@ -1,3 +1,19 @@
+## 2.12.1 (2026-12-29)
+
+### 📦 Dependencies
+
+- Updated @pplancq/commitlint-config to 4.0.14
+- Updated @pplancq/stylelint-config to 7.0.1
+- Updated @pplancq/prettier-config to 5.0.7
+- Updated @pplancq/eslint-config to 7.1.2
+- **deps:** update dependency inversify to ^8.3.1 ([#2083](https://github.com/pplancq/dev-tools/pull/2083))
+- **deps:** update dependency @hookform/resolvers to ^7.0.27 ([#2078](https://github.com/pplancq/dev-tools/pull/2078))
+- **deps:** update unit testing tools ([#2076](https://github.com/pplancq/dev-tools/pull/2076))
+- **deps:** update dependency react-router to ^8.5.5 ([#2084](https://github.com/pplancq/dev-tools/pull/2084))
+- **deps:** update react-query mono repo to ^5.108.9 ([#2086](https://github.com/pplancq/dev-tools/pull/2086))
+- **deps:** update e2e testing tools ([#2089](https://github.com/pplancq/dev-tools/pull/2089))
+- **deps:** update dependency react-hook-form to ^7.94.0 ([#2098](https://github.com/pplancq/dev-tools/pull/2098))
+
 ## 2.12.0 (2026-12-07)
 
 ### 🎉 Features
