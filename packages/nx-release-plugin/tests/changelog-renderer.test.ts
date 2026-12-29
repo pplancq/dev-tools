@@ -99,8 +99,8 @@ describe("CustomChangelogRenderer", () => {
         conventionalCommitsConfig: {
           useCommitScope: false,
           types: {
-            feat: { changelog: { title: "Features" } },
-            fix: { changelog: { title: "Bug Fixes" } },
+            feat: { semverBump: "minor", changelog: { title: "Features", hidden: false } },
+            fix: { semverBump: "patch", changelog: { title: "Bug Fixes", hidden: false } },
           },
         },
       });
@@ -124,8 +124,8 @@ describe("CustomChangelogRenderer", () => {
         conventionalCommitsConfig: {
           useCommitScope: false,
           types: {
-            feat: { changelog: { title: "Features" } },
-            fix: { changelog: { title: "Bug Fixes" } },
+            feat: { semverBump: "minor", changelog: { title: "Features", hidden: false } },
+            fix: { semverBump: "patch", changelog: { title: "Bug Fixes", hidden: false } },
           },
         },
       });
@@ -162,7 +162,7 @@ describe("CustomChangelogRenderer", () => {
         changes: [baseChange({ type: "feat", isBreaking: true, description: "change behavior" })],
         conventionalCommitsConfig: {
           useCommitScope: false,
-          types: { feat: { changelog: { title: "Features" } } },
+          types: { feat: { semverBump: "minor", changelog: { title: "Features", hidden: false } } },
         },
       });
 
@@ -178,7 +178,7 @@ describe("CustomChangelogRenderer", () => {
         changelogRenderOptions: { authors: true, commitReferences: true, versionTitleDate: false },
         conventionalCommitsConfig: {
           useCommitScope: false,
-          types: { feat: { changelog: { title: "Features" } } },
+          types: { feat: { semverBump: "minor", changelog: { title: "Features", hidden: false } } },
         },
       });
 
