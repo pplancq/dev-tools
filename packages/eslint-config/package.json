@@ -39,7 +39,7 @@
     "config"
   ],
   "dependencies": {
-    "@eslint-react/kit": "^5.30.7",
+    "@eslint-react/kit": "^5.30.10",
     "@stylistic/eslint-plugin": "^5.10.0",
     "@typescript-eslint/eslint-plugin": "^8.76.0",
     "@typescript-eslint/parser": "^8.76.0",
@@ -51,10 +51,10 @@
     "eslint-plugin-jsx-a11y-x": "^0.2.0",
     "eslint-plugin-package-json": "0.91.2",
     "eslint-plugin-playwright": "^2.12.3",
-    "eslint-plugin-react-dom": "^5.30.7",
+    "eslint-plugin-react-dom": "^5.30.10",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-react-jsx": "^5.30.7",
-    "eslint-plugin-react-x": "^5.30.7",
+    "eslint-plugin-react-jsx": "^5.30.10",
+    "eslint-plugin-react-x": "^5.30.10",
     "eslint-plugin-react-you-might-not-need-an-effect": "^1.4.0",
     "eslint-plugin-testing-library": "^7.16.3",
     "globals": "^17.15.0",
